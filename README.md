@@ -77,7 +77,8 @@ _To be completed after each task is actually done._
 
 | Task | How Code0 helped | What I verified | Outcome |
 |---|---|---|---|
-| Understand the data flow from form to MongoDB | | | |
+| Understand the data flow from form to MongoDB | Code0 (Codex provider) read the files and explained each step from the React form to the database | I opened the form, hook, API helper and controller, and confirmed a new entry appeared in Atlas | I can follow how an application is saved |
 | Add editing of company, role and notes | | | |
 | Add search by company or role | | | |
 | Add a test for over-long company names | | | |
+
