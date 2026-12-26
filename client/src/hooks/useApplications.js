@@ -31,6 +31,7 @@ export function useApplications() {
     loading,
     addApplication: (data) => run(() => api.create(data)),
     changeStatus: (id, status) => run(() => api.update(id, { status })),
+    editApplication: (id, data) => run(() => api.update(id, data)),
     deleteApplication: (id) => run(() => api.remove(id)),
   };
 }

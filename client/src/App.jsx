@@ -5,7 +5,7 @@ import StatusFilter from './components/StatusFilter.jsx';
 import { useApplications } from './hooks/useApplications.js';
 
 export default function App() {
-  const { applications, error, loading, addApplication, changeStatus, deleteApplication } = useApplications();
+  const { applications, error, loading, addApplication, changeStatus, editApplication, deleteApplication } = useApplications();
   const [filter, setFilter] = useState('All');
 
   const visible = filter === 'All' ? applications : applications.filter((a) => a.status === filter);
@@ -18,7 +18,7 @@ export default function App() {
       {error && <p role="alert">{error}</p>}
       <StatusFilter applications={applications} selected={filter} onSelect={setFilter} />
       {loading ? <p>Loading…</p> : (
-        <ApplicationList applications={visible} onStatusChange={changeStatus} onDelete={deleteApplication} />
+        <ApplicationList applications={visible} onStatusChange={changeStatus} onSave={editApplication} onDelete={deleteApplication} />
       )}
     </main>
   );

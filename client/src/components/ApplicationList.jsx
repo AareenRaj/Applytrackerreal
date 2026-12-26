@@ -1,6 +1,6 @@
 import ApplicationItem from './ApplicationItem.jsx';
 
-export default function ApplicationList({ applications, onStatusChange, onDelete }) {
+export default function ApplicationList({ applications, onStatusChange, onSave, onDelete }) {
   if (!applications.length) return <p>No applications here yet.</p>;
 
   return (
@@ -10,6 +10,7 @@ export default function ApplicationList({ applications, onStatusChange, onDelete
           key={application._id}
           application={application}
           onStatusChange={onStatusChange}
+          onSave={onSave}
           onDelete={onDelete}
         />
       ))}
