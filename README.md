@@ -79,3 +79,5 @@ The initial code, tests and README draft were generated with Claude (Anthropic).
 | Task | How Code0 helped | What I verified | Outcome |
 |---|---|---|---|
 | Understand the data flow from form to MongoDB | Code0 (Codex provider) read the files and explained each step from the React form to the database | I opened the form, hook, API helper and controller, and confirmed a new entry appeared in Atlas | I can follow how an application is saved |
+
+Only one Code0 activity was completed. The Codex provider later failed with a Windows sandbox error, and I did not have a paid plan for the Claude provider.
