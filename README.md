@@ -5,11 +5,13 @@ A job application tracker. Job seekers often lose track of where they applied an
 ## User workflows
 1. Add a job after applying for it; the status starts as Applied.
 2. Change the status when the company replies.
-3. Filter by status to see what needs attention.
-4. Delete an entry you no longer need.
+3. Edit the company, role or notes if something changes.
+4. Filter by status to see what needs attention.
+5. Delete an entry you no longer need.
 
 ## Features
 - Add an application (company, role, date, notes)
+- Edit company, role and notes
 - Move it between Applied, Interview, Offer and Rejected
 - Filter by status, with counts
 - Delete with confirmation
@@ -32,7 +34,7 @@ React (client) → `/api` (Vite proxy) → Express routes → controllers → Mo
 | PATCH | /api/applications/:id | Update |
 | DELETE | /api/applications/:id | Delete |
 
-## Setup and run
+## Setup and installation
 You need Node.js 20+ and MongoDB (a local install, or a MongoDB Atlas connection string).
 
 ## Running the application
@@ -53,9 +55,9 @@ Terminal 2:
 Open http://localhost:5173.
 
 ## Testing
-With MongoDB running: `cd server && npm test`. It uses the `applypilot_test` database and drops it afterwards. Set `TEST_MONGODB_URI` to use another one, never your real data.
+With MongoDB running: `cd server && npm test`. It uses a local `applypilot_test` database and drops it afterwards. Set `TEST_MONGODB_URI` to use another one, never your real data.
 
-The tests cover create, filter, status change, delete, missing records and invalid input. A browser run also checked adding, status change, deleting and reloading.
+The API tests cover create, filter, status change, delete, missing records and invalid input. Browser checks covered adding, editing, status change, deleting and reloading.
 
 ### Bug found and fixed
 Sending `"appliedOn": null` saved an application without a date. A test reproduced it; making the field required in the schema fixed it.
@@ -65,20 +67,15 @@ Sending `"appliedOn": null` saved an application without a date. A test reproduc
 
 ## Known limitations
 - No login: everyone using the server shares one list
-- Company, role and notes cannot be edited in the UI (the API supports it)
+- The application date cannot be edited in the UI
 - No pagination or text search
 - The setup above is for development; production hosting is not configured
 
 ## AI development experience
-The initial code, tests and this README draft were generated with Claude (Anthropic).
+The initial code, tests and README draft were generated with Claude (Anthropic). The edit feature was also written with Claude, because Code0's Codex provider could not edit files (Windows sandbox error).
 
 ### Tasks with Code0
-_To be completed after each task is actually done._
 
 | Task | How Code0 helped | What I verified | Outcome |
 |---|---|---|---|
 | Understand the data flow from form to MongoDB | Code0 (Codex provider) read the files and explained each step from the React form to the database | I opened the form, hook, API helper and controller, and confirmed a new entry appeared in Atlas | I can follow how an application is saved |
-| Add editing of company, role and notes | | | |
-| Add search by company or role | | | |
-| Add a test for over-long company names | | | |
-
